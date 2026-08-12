@@ -1,0 +1,1544 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#0E7A47" />
+<title>CaixaCerto — by Kairos Financial Technology</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#0E7A47; --green-2:#159B58; --green-3:#1FAE63; --green-soft:#DFF3E8; --green-tint:#F1F9F4;
+  --navy:#152A47; --gold:#C9A961;
+  --bg:#F6F8F7; --card:#FFFFFF; --line:#E4E8E6;
+  --text:#16241E; --muted:#6B7C74; --muted-2:#94A39C;
+  --danger:#C0392B; --warn:#B7791F;
+  --r:14px; --sh:0 1px 2px rgba(16,40,28,.05), 0 8px 24px -18px rgba(16,40,28,.35);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:"Plus Jakarta Sans",ui-sans-serif,system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;padding-bottom:110px}
+button{font-family:inherit}
+.hide{display:none !important}
+
+/* ============ topbar ============ */
+.topbar{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.93);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar .in{max-width:1120px;margin:0 auto;padding:12px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
+.brand .wm b{font-size:19px;font-weight:800;letter-spacing:-.02em}
+.brand .wm b i{font-style:normal;color:var(--green)}
+.brand .wm span{display:block;margin-top:2px;font-size:8.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted-2)}
+nav{display:flex;gap:3px;overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{white-space:nowrap;font:600 13.5px/1 inherit;padding:9px 15px;border:0;border-radius:99px;background:transparent;color:var(--muted);cursor:pointer;transition:.16s}
+nav button:hover{color:var(--text);background:#F0F3F1}
+nav button[aria-selected="true"]{background:var(--green-soft);color:var(--green)}
+
+.wrap{max-width:1120px;margin:0 auto;padding:18px 22px}
+.view{display:none;animation:rise .4s cubic-bezier(.2,.8,.2,1) both}
+.view.on{display:block}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* ============ barra de período ============ */
+.period{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.pnav{display:flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:99px;padding:5px}
+.pnav button{width:32px;height:32px;border:0;border-radius:99px;background:transparent;color:var(--muted);cursor:pointer;font-size:15px;font-weight:700}
+.pnav button:hover{background:#F0F3F1;color:var(--text)}
+.pnav b{min-width:132px;text-align:center;font-size:13.5px;font-weight:700;text-transform:capitalize}
+.dbtag{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:600;color:var(--muted);
+  background:#fff;border:1px solid var(--line);border-radius:99px;padding:7px 13px}
+.dbtag i{width:7px;height:7px;border-radius:99px;background:var(--green-3);animation:pulse 2.4s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+
+/* ============ hero ============ */
+.hero{position:relative;overflow:hidden;border-radius:var(--r);padding:26px 28px 28px;color:#fff;
+  background:linear-gradient(118deg,#0B6B3C 0%,#12874C 46%,#22A868 100%);box-shadow:0 14px 34px -22px rgba(11,107,60,.9)}
+.hero::after{content:"";position:absolute;right:-70px;top:-90px;width:320px;height:320px;border-radius:99px;
+  background:radial-gradient(circle,rgba(255,255,255,.16),transparent 62%)}
+.hero .hi{font-size:13.5px;opacity:.86}
+.hero h1{margin:7px 0 20px;font-size:clamp(20px,3.2vw,25px);font-weight:800;letter-spacing:-.02em;position:relative}
+.tiles{position:relative;z-index:1;display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:760px){.tiles{grid-template-columns:repeat(3,1fr)}}
+.tile{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:15px 17px}
+.tile .l{font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.82}
+.tile .v{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:clamp(23px,4.4vw,27px);letter-spacing:-.035em;margin:7px 0 3px;font-variant-numeric:tabular-nums}
+.tile .s{font-size:11.5px;opacity:.8}
+
+/* ============ layout ============ */
+.cols{display:grid;gap:16px;margin-top:16px;grid-template-columns:1fr}
+@media(min-width:960px){.cols{grid-template-columns:1.85fr 1fr;align-items:start}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;box-shadow:var(--sh)}
+.card+.card{margin-top:16px}
+.card .hd{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px;flex-wrap:wrap}
+.card h2{margin:0;font-size:17px;font-weight:700;letter-spacing:-.01em}
+.card .lead{margin:2px 0 16px;font-size:13px;color:var(--muted);line-height:1.6}
+.pill{display:inline-flex;align-items:center;gap:6px;background:var(--green-soft);color:var(--green);font:700 11.5px/1 inherit;padding:7px 11px;border-radius:99px}
+.empty{padding:30px 8px;text-align:center;color:var(--muted);font-size:13.5px;line-height:1.7}
+
+/* ============ lançamentos ============ */
+.row{display:flex;align-items:center;gap:12px;padding:13px 8px;border-bottom:1px solid var(--line);border-radius:9px;cursor:pointer;transition:.14s}
+.row:last-child{border-bottom:0}
+.row:hover{background:#F7FAF8}
+.row.new{animation:flash 1.3s ease-out}
+@keyframes flash{0%{background:var(--green-soft)}100%{background:transparent}}
+.row .ic{font-size:14px;width:18px;text-align:center;flex:0 0 18px}
+.row .t{flex:1;min-width:0}
+.row .t b{display:block;font-size:14.5px;font-weight:600}
+.row .t small{display:block;margin-top:3px;font-size:12px;color:var(--muted)}
+.row .t small em{font-style:normal;font-weight:600}
+.e-revenue{color:var(--green)}.e-cogs{color:var(--warn)}.e-opex{color:#2C6BB0}.e-personal{color:var(--danger)}
+.row .v{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:15px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pos{color:var(--green)}.neg{color:var(--danger)}
+.flag{display:inline-block;margin-left:6px;font-size:9.5px;font-weight:700;color:var(--danger);background:#FDF2F0;border-radius:4px;padding:2px 5px;vertical-align:middle}
+
+/* ============ termômetro ============ */
+.scoreN{font-family:"JetBrains Mono",monospace;font-size:44px;font-weight:700;color:var(--green);letter-spacing:-.05em;line-height:1}
+.scoreN i{font-style:normal;font-family:inherit;font-size:14px;font-weight:600;color:var(--muted);letter-spacing:0}
+.track{height:8px;border-radius:99px;background:#EAEEEC;overflow:hidden;margin:14px 0 16px}
+.track i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--green),var(--green-3));width:0;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.badges{display:grid;gap:11px}
+.badge{display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:600}
+.badge.off{color:var(--muted-2);font-weight:500}
+.badge.off span{filter:grayscale(1);opacity:.55}
+
+/* ============ gráfico ============ */
+.chart{display:flex;align-items:flex-end;gap:10px;height:120px;margin-top:6px}
+.chart div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;height:100%}
+.chart em{font:600 10px/1 "JetBrains Mono",monospace;font-style:normal;color:var(--muted)}
+.chart i{width:100%;border-radius:6px 6px 0 0;background:linear-gradient(180deg,var(--green-3),var(--green));transition:height .6s cubic-bezier(.2,.8,.2,1)}
+.chart i.neg{background:linear-gradient(180deg,#E4685A,#B33124)}
+.chartlab{display:flex;gap:10px;margin-top:9px;padding-top:9px;border-top:1px solid var(--line)}
+.chartlab span{flex:1;text-align:center;font-size:11.5px;color:var(--muted);font-weight:600}
+.link{display:inline-block;margin-top:14px;font-size:13.5px;font-weight:700;color:var(--green);text-decoration:none;cursor:pointer;background:0;border:0;padding:0}
+.link:hover{text-decoration:underline}
+
+/* ============ botões / forms ============ */
+.actions{display:flex;gap:11px;flex-wrap:wrap;margin-top:18px}
+.btn{font:700 13.5px/1 inherit;padding:14px 20px;border-radius:99px;cursor:pointer;transition:.16s;border:1px solid var(--line);background:#fff;color:var(--text)}
+.btn:hover{border-color:var(--green);color:var(--green)}
+.btn.pri{background:var(--green);border-color:var(--green);color:#fff}
+.btn.pri:hover{background:#0B6B3C;border-color:#0B6B3C;color:#fff}
+.btn.dang{color:var(--danger);border-color:#F0C9C2}
+.btn.dang:hover{background:var(--danger);border-color:var(--danger);color:#fff}
+.btn.sm{padding:10px 15px;font-size:12.5px}
+.btn.block{width:100%;text-align:center}
+.grid2{display:grid;gap:16px}
+@media(min-width:960px){.grid2{grid-template-columns:1fr 1fr;align-items:start;gap:22px}}
+.field{margin-bottom:15px}
+label{display:block;font-size:11px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+input,select{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--text);font:600 15px inherit}
+input.big{font-family:"JetBrains Mono",monospace;font-size:25px;font-weight:700;letter-spacing:-.03em;color:var(--green)}
+input:focus,select:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(14,122,71,.14)}
+select{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8'><path d='M1 1l5 5 5-5' stroke='%236B7C74' stroke-width='1.7' fill='none'/></svg>");background-repeat:no-repeat;background-position:right 14px center}
+.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}
+.rowin{display:flex;gap:9px;align-items:flex-end}
+.rowin .field{flex:1;margin-bottom:0}
+
+/* ============ juros ============ */
+.result{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:16px}
+.result .hh{background:linear-gradient(120deg,#A8291B,#C0392B);color:#fff;padding:16px 18px}
+.result .hh .t{font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;opacity:.85}
+.result .hh .v{font-family:"JetBrains Mono",monospace;font-size:31px;font-weight:700;letter-spacing:-.04em;margin-top:6px}
+.line{display:flex;justify-content:space-between;gap:12px;padding:12px 18px;border-bottom:1px solid var(--line);font-size:13.5px;color:var(--muted)}
+.line:last-of-type{border:0}
+.line b{font-family:"JetBrains Mono",monospace;color:var(--text);font-variant-numeric:tabular-nums}
+.bar{display:flex;height:24px;border-top:1px solid var(--line)}
+.bar span{display:grid;place-items:center;font:700 9px/1 inherit;letter-spacing:.14em;text-transform:uppercase;color:#fff;overflow:hidden}
+.verdict{margin-top:16px;border:1px solid var(--line);border-left-width:4px;border-radius:12px;padding:16px 18px;background:#fff}
+.verdict.ok{border-left-color:var(--green);background:var(--green-tint)}
+.verdict.warn{border-left-color:var(--warn);background:#FDF8EE}
+.verdict.no{border-left-color:var(--danger);background:#FDF2F0}
+.verdict .k{font-size:16.5px;font-weight:800;margin-bottom:7px}
+.verdict.ok .k{color:var(--green)}.verdict.warn .k{color:var(--warn)}.verdict.no .k{color:var(--danger)}
+.verdict p{margin:0;font-size:13.5px;color:var(--muted);line-height:1.62}
+.verdict p b{color:var(--text)}
+.verdict ul{margin:11px 0 0;padding-left:18px;font-size:12.5px;color:var(--muted);line-height:1.7}
+.mini{margin-top:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:10px}
+.mini div{border:1px solid var(--line);border-radius:11px;padding:11px 13px;background:#fff}
+.mini .l{font-size:9.5px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+.mini .n{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:17px;margin-top:6px}
+.debt{display:flex;align-items:center;gap:13px;padding:13px 0;border-bottom:1px solid var(--line)}
+.debt:last-child{border:0}
+.rank{width:27px;height:27px;flex:0 0 27px;border-radius:99px;display:grid;place-items:center;background:var(--green-soft);color:var(--green);font:700 12px "JetBrains Mono",monospace}
+.debt .i{flex:1;min-width:0}.debt .i b{display:block;font-size:14px;font-weight:600}
+.debt .i small{color:var(--muted);font-size:12px}
+.debt .c{text-align:right;font-family:"JetBrains Mono",monospace;font-weight:700;font-size:14.5px;color:var(--danger)}
+.debt .c small{display:block;font-family:inherit;font-weight:600;font-size:9.5px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;margin-top:3px}
+.x{border:0;background:0;color:var(--muted-2);cursor:pointer;font-size:17px;padding:4px 7px;border-radius:7px;line-height:1}
+.x:hover{background:#FDF2F0;color:var(--danger)}
+
+/* ============ pró-labore / dados ============ */
+.split{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.split:last-of-type{border:0}
+.split span{color:var(--muted)}
+.split b{font-family:"JetBrains Mono",monospace;font-size:15px}
+.sug{margin-top:16px;border-radius:12px;padding:18px;background:linear-gradient(118deg,#0B6B3C,#22A868);color:#fff}
+.sug .l{font-size:10.5px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;opacity:.85}
+.sug .v{font-family:"JetBrains Mono",monospace;font-size:33px;font-weight:700;letter-spacing:-.04em;margin:7px 0 6px}
+.sug p{margin:0;font-size:12.5px;opacity:.9;line-height:1.6}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:13px}
+.kv:last-child{border:0}
+.kv span{color:var(--muted)}
+.kv b{font-family:"JetBrains Mono",monospace}
+
+/* ============ FAB / modais ============ */
+.fab{position:fixed;z-index:25;right:22px;bottom:calc(22px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px;
+  padding:16px 25px;border:0;border-radius:99px;background:var(--navy);color:#fff;font:800 15px/1 inherit;cursor:pointer;
+  box-shadow:0 14px 32px -10px rgba(21,42,71,.6);transition:.2s}
+.fab:hover{transform:translateY(-3px);background:#1E3A61}
+.fab span{font-family:"JetBrains Mono",monospace;font-size:20px;font-weight:700;color:var(--gold)}
+@media(max-width:640px){.fab{left:50%;right:auto;transform:translateX(-50%)}.fab:hover{transform:translateX(-50%) translateY(-3px)}}
+.scrim{position:fixed;inset:0;z-index:39;background:rgba(16,36,28,.42);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:.25s}
+.scrim.on{opacity:1;pointer-events:auto}
+.modal{position:fixed;z-index:40;left:0;right:0;bottom:0;margin:0 auto;max-width:520px;background:#fff;border-radius:22px 22px 0 0;
+  padding:10px 20px calc(26px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .34s cubic-bezier(.2,.85,.25,1);
+  max-height:92vh;overflow:auto;box-shadow:0 -18px 44px -22px rgba(16,40,28,.5)}
+.modal.on{transform:none}
+.grab{width:42px;height:4px;border-radius:99px;background:#DDE3E0;margin:6px auto 16px}
+.modal h3{margin:0 0 16px;font-size:18px;font-weight:800}
+.types{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.types button{padding:13px 12px;border:1px solid var(--line);border-radius:11px;background:#fff;cursor:pointer;text-align:left;font:700 12.5px/1.3 inherit;color:var(--text);transition:.16s}
+.types button small{display:block;font-weight:500;font-size:10.5px;color:var(--muted);margin-top:5px}
+.types button[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
+.types button[aria-pressed="true"] small{color:rgba(255,255,255,.82)}
+
+/* ============ anti-sangria + toast ============ */
+.alert{position:fixed;z-index:50;inset:auto 16px calc(22px + env(safe-area-inset-bottom));max-width:500px;margin:0 auto;
+  border:1px solid #F0C9C2;border-left:4px solid var(--danger);border-radius:14px;background:#fff;padding:18px 20px;
+  box-shadow:0 26px 50px -20px rgba(16,40,28,.55);transform:translateY(160%);transition:transform .38s cubic-bezier(.2,.85,.25,1)}
+.alert.on{transform:none}
+.alert .k{font-size:16px;font-weight:800;color:var(--danger);margin-bottom:8px;line-height:1.35}
+.alert p{margin:0 0 15px;font-size:13.5px;color:var(--muted);line-height:1.62}
+.alert p b{color:var(--text)}
+.alert .acts{display:flex;gap:10px}
+.alert .acts button{flex:1;padding:13px;border-radius:11px;font:700 13px inherit;cursor:pointer;transition:.16s}
+.alert .acts .no{background:var(--green);border:1px solid var(--green);color:#fff}
+.alert .acts .yes{background:#fff;border:1px solid var(--line);color:var(--muted)}
+#toast{position:fixed;z-index:60;left:50%;top:18px;transform:translate(-50%,-160%);background:var(--navy);color:#fff;
+  padding:13px 20px;border-radius:99px;font-size:13.5px;font-weight:600;box-shadow:0 16px 34px -14px rgba(0,0,0,.6);transition:transform .3s cubic-bezier(.2,.85,.25,1)}
+#toast.on{transform:translate(-50%,0)}
+#toast b{color:var(--gold)}
+
+/* ============ whatsapp ============ */
+.bubble{border-radius:13px 13px 13px 3px;padding:10px 13px;font-size:13.5px;max-width:88%;background:#F2F5F3;border:1px solid var(--line);margin-top:10px}
+.bubble.me{margin-left:auto;border-radius:13px 13px 3px 13px;background:var(--green-soft);border-color:#BFE5CF}
+.parsed{margin-top:9px;font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--muted-2)}
+.wppform{display:flex;gap:9px;margin-top:12px}
+.wppform input{flex:1}
+
+/* ============ onboarding + login ============ */
+#onb,#auth{position:fixed;inset:0;z-index:70;background:linear-gradient(150deg,#0B6B3C,#12874C 55%,#22A868);
+  display:grid;place-items:center;padding:22px;overflow:auto}
+#auth{z-index:80;background:linear-gradient(150deg,#0F2038,#152A47 55%,#1E3A61)}
+#onb .box,#auth .box{width:100%;max-width:460px;background:#fff;border-radius:20px;padding:28px 26px 26px;box-shadow:0 30px 70px -30px rgba(0,0,0,.6)}
+#onb .dots{display:flex;gap:6px;margin-bottom:20px}
+#onb .dots i{height:4px;flex:1;border-radius:99px;background:#E4E8E6}
+#onb .dots i.on{background:var(--green)}
+#onb h2,#auth h2{margin:0 0 6px;font-size:22px;font-weight:800;letter-spacing:-.02em}
+#onb p.l,#auth p.l{margin:0 0 20px;font-size:13.5px;color:var(--muted);line-height:1.6}
+#onb .chips{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:20px}
+#onb .chips button{padding:14px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;font:700 13px inherit;text-align:left;transition:.16s}
+#onb .chips button[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
+#onb .chk{display:flex;align-items:flex-start;gap:10px;font-size:13px;color:var(--muted);margin:4px 0 18px;line-height:1.5;cursor:pointer}
+#onb .chk input{width:18px;height:18px;flex:0 0 18px;margin-top:1px;accent-color:var(--green)}
+#onb .nav,#auth .nav{display:flex;gap:10px}
+#auth .mark{display:flex;align-items:center;gap:11px;margin-bottom:22px}
+#auth .mark b{font-size:20px;font-weight:800;letter-spacing:-.02em}
+#auth .mark b i{font-style:normal;color:var(--green)}
+#auth .mark span{display:block;margin-top:2px;font-size:8.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted-2)}
+#auth .err{background:#FDF2F0;border:1px solid #F0C9C2;color:var(--danger);border-radius:10px;padding:11px 13px;font-size:13px;font-weight:600;margin-bottom:16px}
+#auth .dica{background:var(--green-tint);border:1px solid #C9E8D6;border-radius:10px;padding:12px 14px;font-size:12.5px;color:var(--muted);line-height:1.6;margin-top:16px}
+#auth .dica b{color:var(--text)}
+.forca{display:flex;gap:5px;margin:-6px 0 14px}
+.forca i{height:4px;flex:1;border-radius:99px;background:#E4E8E6;transition:.2s}
+.forca i.on1{background:var(--danger)}.forca i.on2{background:var(--warn)}.forca i.on3{background:var(--green)}
+.userchip{display:flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--line);border-radius:99px;padding:5px 6px 5px 13px;font-size:12.5px;font-weight:600}
+.userchip .av{width:28px;height:28px;border-radius:99px;background:var(--navy);color:var(--gold);display:grid;place-items:center;font-size:11px;font-weight:800}
+.userchip button{border:0;background:0;color:var(--muted);cursor:pointer;font-size:12px;font-weight:700;padding:6px 10px;border-radius:99px}
+.userchip button:hover{background:#F0F3F1;color:var(--danger)}
+.badge-adm{font-size:9px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:var(--green-soft);color:var(--green);padding:3px 7px;border-radius:5px}
+
+/* ============ impressão (PDF) ============ */
+@media print{
+  body{background:#fff;padding:0}
+  .topbar,.fab,.actions,#onb,.alert,.modal,.scrim,#toast,.period .pnav button,.link,.wppform{display:none !important}
+  .view:not(.on){display:none}
+  .card,.hero{box-shadow:none;break-inside:avoid}
+  .hero{color:#000;background:none !important;border:1px solid #ccc}
+  .tile{border:1px solid #ccc;background:none}
+}
+footer{max-width:1120px;margin:34px auto 0;padding:0 22px;display:flex;align-items:center;justify-content:center;gap:9px;font-size:11.5px;color:var(--muted-2)}
+footer b{color:var(--muted);font-weight:700}
+</style>
+</head>
+<body>
+
+<!-- ==================== LOGIN ==================== -->
+<div id="auth" class="hide">
+  <div class="box">
+    <div class="mark">
+      <svg viewBox="0 0 120 120" width="38" height="38" fill="none" aria-label="Kairos">
+        <path d="M14 18 H38 V76 L14 100 Z" fill="#0E7A47"/>
+        <path d="M46 46 L64 31 V53 L46 62 Z" fill="#C9A961"/>
+        <path d="M22 104 C22 62 48 30 90 17" stroke="#C9A961" stroke-width="14"/>
+        <path d="M44 60 C72 64 86 82 90 104" stroke="#C9A961" stroke-width="14"/>
+        <path d="M56 82 C70 86 78 93 80 104" stroke="#C9A961" stroke-width="9"/>
+      </svg>
+      <div><b>Caixa<i>Certo</i></b><span>by Kairos Financial Technology</span></div>
+    </div>
+    <div id="authStep"></div>
+  </div>
+</div>
+
+<!-- ==================== ONBOARDING ==================== -->
+<div id="onb" class="hide">
+  <div class="box">
+    <div class="dots"><i class="on"></i><i></i><i></i><i></i></div>
+    <div id="onbStep"></div>
+  </div>
+</div>
+
+<!-- ==================== TOPBAR ==================== -->
+<div class="topbar">
+  <div class="in">
+    <a class="brand" href="#" onclick="return false">
+      <svg viewBox="0 0 120 120" width="34" height="34" fill="none" aria-label="Kairos">
+        <path d="M14 18 H38 V76 L14 100 Z" fill="#0E7A47"/>
+        <path d="M46 46 L64 31 V53 L46 62 Z" fill="#C9A961"/>
+        <path d="M22 104 C22 62 48 30 90 17" stroke="#C9A961" stroke-width="14"/>
+        <path d="M44 60 C72 64 86 82 90 104" stroke="#C9A961" stroke-width="14"/>
+        <path d="M56 82 C70 86 78 93 80 104" stroke="#C9A961" stroke-width="9"/>
+      </svg>
+      <span class="wm"><b>Caixa<i>Certo</i></b><span>by Kairos Financial Technology</span></span>
+    </a>
+    <nav role="tablist" id="tabs"></nav>
+    <div class="userchip" id="userChip"></div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <div class="period">
+    <div class="pnav">
+      <button onclick="mudaMes(-1)" title="Mês anterior">‹</button>
+      <b id="pLabel">—</b>
+      <button onclick="mudaMes(1)" title="Próximo mês">›</button>
+    </div>
+    <span class="dbtag"><i></i> <span id="dbInfo">…</span></span>
+  </div>
+
+  <!-- ==================== PAINEL ==================== -->
+  <section class="view on" id="v0">
+    <div class="hero">
+      <div class="hi" id="heroHi">—</div>
+      <h1 id="heroTitle">—</h1>
+      <div class="tiles">
+        <div class="tile"><div class="l">Faturamento do mês</div><div class="v" id="k-fat">R$ 0,00</div><div class="s"><b id="k-vendas">0</b> vendas registradas</div></div>
+        <div class="tile"><div class="l">Lucro real</div><div class="v" id="k-lucro">R$ 0,00</div><div class="s">depois de custos, despesas e pró-labore</div></div>
+        <div class="tile"><div class="l">Saldo pessoal</div><div class="v" id="k-pessoal">R$ 0,00</div><div class="s">o que é seu, de verdade</div></div>
+      </div>
+    </div>
+
+    <div class="cols">
+      <div>
+        <div class="card">
+          <div class="hd">
+            <h2>Lançamentos do mês</h2>
+            <span class="pill">💬 <b id="wppHoje">0</b> pelo WhatsApp hoje</span>
+          </div>
+          <div id="linhas"></div>
+        </div>
+
+        <div class="card">
+          <div class="hd"><h2>Registrar pelo WhatsApp</h2><span class="pill">IA CaixaCerto</span></div>
+          <p class="lead">Mande texto ou áudio. A IA entende o valor, separa PF de PJ e registra sozinha.
+             Aqui o parser roda em JS local — no produto real é o modelo com <em>tool use</em>.</p>
+          <div class="bubble me">“recebi 150 no pix do vestido da dona Maria”</div>
+          <div class="bubble">✅ Registrei: <b>Venda R$ 150,00</b> · PIX · empresa (PJ).</div>
+          <div class="parsed">intent=lançamento · valor=150,00 · kind=revenue · conf=0.94</div>
+          <div class="wppform">
+            <input id="wppTxt" placeholder="Escreva: “gastei 40 no almoço”" onkeydown="if(event.key==='Enter')simularWpp()" />
+            <button class="btn pri" onclick="simularWpp()">Enviar</button>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="btn pri" onclick="exportExcel()">Exportar planilha (Excel)</button>
+          <button class="btn" onclick="exportCSV()">CSV / Google Sheets</button>
+          <button class="btn" onclick="window.print()">Exportar PDF</button>
+          <button class="btn" onclick="irPara(2)">Calcular juros de um boleto</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="card">
+          <h2>Termômetro financeiro</h2>
+          <div class="scoreN" id="scoreN" style="margin-top:12px">0 <i>/ 100</i></div>
+          <div class="track"><i id="scoreBar"></i></div>
+          <div class="badges">
+            <div class="badge off" id="m1"><span>🔒</span> Não misturou contas</div>
+            <div class="badge off" id="m2"><span>🎯</span> Pró-labore respeitado</div>
+            <div class="badge off" id="m3"><span>🧾</span> Zero dívida em aberto</div>
+            <div class="badge off" id="m4"><span>🏦</span> Reserva de 1 mês</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Projeção do caixa PJ</h2>
+          <div class="chart" id="chart"></div>
+          <div class="chartlab" id="chartLab"></div>
+          <button class="link" onclick="irPara(1)">Posso comprar isso hoje? →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== POSSO COMPRAR? ==================== -->
+  <section class="view" id="v1">
+    <div class="card">
+      <h2>Posso comprar isso hoje?</h2>
+      <p class="lead">Digite o valor e o CaixaCerto olha o seu fluxo dos próximos 3 meses antes de responder.</p>
+      <div class="grid2">
+        <div>
+          <div class="field"><label for="cValor">Quanto custa?</label><input id="cValor" class="big money" value="3.200,00" oninput="simular()" /></div>
+          <div class="field"><label for="cQuem">É pra empresa ou pra você?</label>
+            <select id="cQuem" onchange="simular()">
+              <option value="pj">Empresa (equipamento, estoque, reforma)</option>
+              <option value="pf">Pessoal (sai do pró-labore)</option>
+            </select></div>
+          <div class="field"><label for="cParc">Se parcelar, em quantas vezes?</label>
+            <select id="cParc" onchange="simular()">
+              <option value="1">À vista</option><option value="3">3x</option>
+              <option value="6" selected>6x</option><option value="10">10x</option><option value="12">12x</option>
+            </select></div>
+          <button class="btn block" onclick="salvarSimulacao()">Salvar esta consulta no histórico</button>
+        </div>
+        <div>
+          <div id="cVeredito"></div>
+          <div class="chart" id="cProj" style="margin-top:18px"></div>
+          <div class="chartlab" id="cProjLab"></div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Consultas salvas</h2>
+      <p class="lead">Fica tudo no banco do navegador — dá pra rever o que você decidiu no mês passado.</p>
+      <div id="histSim"></div>
+    </div>
+  </section>
+
+  <!-- ==================== JUROS ==================== -->
+  <section class="view" id="v2">
+    <div class="card">
+      <h2>Boleto atrasado: quanto está hoje?</h2>
+      <p class="lead">Multa + juros de mora pro rata die. Padrão do consumidor: multa 2% e juros 1% ao mês.</p>
+      <div class="grid2">
+        <div>
+          <div class="field"><label for="jValor">Valor original do boleto</label><input id="jValor" class="big money" value="1.480,00" oninput="calcJuros()" /></div>
+          <div class="row3">
+            <div class="field"><label for="jDias">Dias atraso</label><input id="jDias" inputmode="numeric" value="47" oninput="calcJuros()" /></div>
+            <div class="field"><label for="jMulta">Multa %</label><input id="jMulta" inputmode="decimal" value="2" oninput="calcJuros()" /></div>
+            <div class="field"><label for="jMora">Juros % a.m.</label><input id="jMora" inputmode="decimal" value="1" oninput="calcJuros()" /></div>
+          </div>
+          <div class="result" id="jRes"></div>
+        </div>
+        <div>
+          <label>Vale a pena parcelar essa dívida?</label>
+          <div class="row3">
+            <div class="field"><label style="letter-spacing:.09em">Parcelas</label><input id="pN" inputmode="numeric" value="6" oninput="calcParc()" /></div>
+            <div class="field"><label style="letter-spacing:.09em">Valor parcela</label><input id="pV" class="money" value="290,00" oninput="calcParc()" /></div>
+            <div class="field"><label style="letter-spacing:.09em">&nbsp;</label><button class="btn block" onclick="addDividaDoBoleto()">Salvar como dívida</button></div>
+          </div>
+          <div id="pRes"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Qual dívida pagar primeiro?</h2>
+      <p class="lead">Ordenado pelo <b style="color:var(--text)">custo por dia</b> — quitar a do topo é o que mais economiza.</p>
+      <div id="fila"></div>
+      <div class="mini">
+        <div><div class="l">Sangria total por dia</div><div class="n" id="sangriaDia">—</div></div>
+        <div><div class="l">Se ficar mais 30 dias</div><div class="n" id="sangria30" style="color:var(--danger)">—</div></div>
+      </div>
+      <div class="rowin" style="margin-top:18px">
+        <div class="field"><label>Nova dívida</label><input id="dvNome" placeholder="Ex.: Cartão da maquininha" /></div>
+        <div class="field" style="max-width:130px"><label>Saldo</label><input id="dvSaldo" class="money" value="0,00" /></div>
+        <div class="field" style="max-width:110px"><label>% ao mês</label><input id="dvTaxa" inputmode="decimal" value="1" /></div>
+        <button class="btn pri" onclick="addDivida()">Adicionar</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PRÓ-LABORE ==================== -->
+  <section class="view" id="v3">
+    <div class="cols">
+      <div class="card">
+        <h2>Seu salário fixo (pró-labore)</h2>
+        <p class="lead">É o valor que sai da empresa pra sua conta todo mês. Tudo que passar disso é sangria — e a trava avisa.</p>
+        <div class="field"><label for="pcVida">Quanto custa a sua casa por mês?</label><input id="pcVida" class="big money" oninput="calcPro()" /></div>
+        <div class="field"><label for="pcPro">Pró-labore definido</label><input id="pcPro" class="big money" oninput="calcPro()" /></div>
+        <div class="field"><label for="pcFixas">Despesas fixas da empresa (mês)</label><input id="pcFixas" class="money" oninput="calcPro()" /></div>
+        <button class="btn pri block" onclick="salvarPerfil()">Salvar no banco</button>
+        <div class="sug">
+          <div class="l">Sugestão do CaixaCerto</div>
+          <div class="v" id="pcSug">R$ 0,00</div>
+          <p id="pcSugTxt">—</p>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Como está o mês</h2>
+        <div class="split"><span>Pró-labore do mês</span><b id="pcA">—</b></div>
+        <div class="split"><span>Já retirado</span><b id="pcB" style="color:var(--danger)">—</b></div>
+        <div class="split"><span>Ainda disponível</span><b id="pcC" style="color:var(--green)">—</b></div>
+        <div class="track" style="margin-top:16px"><i id="pcBar"></i></div>
+        <p class="lead" style="margin:12px 0 0" id="pcMsg">—</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== DADOS ==================== -->
+  <section class="view" id="v4">
+    <div class="cols">
+      <div class="card">
+        <h2>Banco de dados local</h2>
+        <p class="lead">Nada sai do seu computador. Tudo fica no banco do navegador — funciona offline e sobrevive a fechar a aba.</p>
+        <div class="kv"><span>Motor de armazenamento</span><b id="dbMotor">—</b></div>
+        <div class="kv"><span>Lançamentos guardados</span><b id="dbL">—</b></div>
+        <div class="kv"><span>Dívidas</span><b id="dbD">—</b></div>
+        <div class="kv"><span>Consultas salvas</span><b id="dbS">—</b></div>
+        <div class="kv"><span>Espaço estimado</span><b id="dbTam">—</b></div>
+        <div class="actions">
+          <button class="btn pri" onclick="backup()">Baixar backup (.json)</button>
+          <button class="btn" onclick="document.getElementById('fileIn').click()">Restaurar backup</button>
+          <input type="file" id="fileIn" accept="application/json" class="hide" onchange="restaurar(this)" />
+        </div>
+      </div>
+      <div class="card">
+        <h2>Recomeçar</h2>
+        <p class="lead">Semear dados de exemplo ajuda a testar as travas e os simuladores sem digitar nada.</p>
+        <div class="actions" style="margin-top:0">
+          <button class="btn" onclick="semear()">Gerar dados de exemplo</button>
+          <button class="btn dang" onclick="zerar()">Apagar tudo</button>
+        </div>
+        <p class="lead" style="margin-top:20px">
+          <b style="color:var(--text)">Como rodar:</b> dê dois cliques no arquivo e o app abre.
+          Para o IndexedDB funcionar em vez do localStorage, sirva a pasta por HTTP —
+          <code>npx serve</code> ou <code>python -m http.server</code> — e abra <code>http://localhost:…</code>
+        </p>
+      </div>
+    </div>
+
+    <div class="card" id="cardUsuarios">
+      <div class="hd"><h2>Usuários</h2><span class="pill" id="meuPapel">—</span></div>
+      <p class="lead">As senhas ficam guardadas como hash (SHA-256 com salt e 5.000 iterações) — nunca em texto puro.</p>
+      <div id="listaUsuarios"></div>
+
+      <div id="formUsuario" class="hide">
+        <div class="rowin" style="margin-top:18px">
+          <div class="field"><label>Nome</label><input id="uNome" placeholder="Nome da pessoa" /></div>
+          <div class="field"><label>E-mail</label><input id="uEmail" type="email" placeholder="pessoa@empresa.com.br" /></div>
+          <div class="field" style="max-width:170px"><label>Senha temporária</label><input id="uSenha" type="text" placeholder="mín. 6 caracteres" /></div>
+          <button class="btn pri" onclick="addUsuario()">Criar</button>
+        </div>
+        <p class="lead" style="margin:10px 0 0">A pessoa será obrigada a trocar essa senha no primeiro acesso.</p>
+      </div>
+
+      <div class="actions">
+        <button class="btn" onclick="abreTrocaSenha()">Trocar a minha senha</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <svg viewBox="0 0 120 120" width="14" height="14" fill="none" aria-hidden="true">
+    <path d="M14 18 H38 V76 L14 100 Z" fill="#0E7A47"/>
+    <path d="M22 104 C22 62 48 30 90 17" stroke="#C9A961" stroke-width="16"/>
+    <path d="M44 60 C72 64 86 82 90 104" stroke="#C9A961" stroke-width="16"/>
+  </svg>
+  CaixaCerto · <b>Kairos Financial Technology</b>
+</footer>
+
+<button class="fab" onclick="abrir()"><span>+</span> Lançar em 30s</button>
+
+<div class="scrim" id="scrim" onclick="fechar()"></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+  <div class="grab"></div>
+  <h3 id="mTitulo">Lançamento rápido</h3>
+  <div class="field"><label for="valor">Quanto foi?</label><input id="valor" class="big money" placeholder="0,00" /></div>
+  <div class="field"><label for="desc">O que foi?</label><input id="desc" placeholder="Ex.: 3 peças no cartão, tecido, mercado" /></div>
+  <div class="field"><label for="data">Quando?</label><input id="data" type="date" /></div>
+  <div class="field"><label>De quem é esse dinheiro?</label>
+    <div class="types" id="tipos">
+      <button data-k="revenue"  aria-pressed="true">Venda / Entrada<small>Entra na empresa</small></button>
+      <button data-k="cogs"     aria-pressed="false">Custo do produto<small>Matéria-prima, mercadoria</small></button>
+      <button data-k="opex"     aria-pressed="false">Despesa da empresa<small>Aluguel, luz, internet</small></button>
+      <button data-k="personal" aria-pressed="false">Gasto pessoal / Retirada<small>Sai do seu pró-labore</small></button>
+    </div>
+  </div>
+  <button class="btn pri block" onclick="salvarLanc()">Salvar lançamento</button>
+  <button class="btn dang block hide" id="btnExcluir" style="margin-top:9px" onclick="excluirLanc()">Excluir lançamento</button>
+</div>
+
+<div class="alert" id="sangria">
+  <div class="k">⚠️ Opa — isso é sangria, não é lucro</div>
+  <p>Você já retirou <b id="sgUsado">—</b> do seu pró-labore de <b id="sgPro">—</b>.
+     Esse gasto de <b id="sgNovo">—</b> passa <b id="sgExc">—</b> do combinado.<br>
+     Se tirar agora, a empresa fica com <b id="sgImpacto">—</b> pra pagar as contas do próximo mês.</p>
+  <div class="acts">
+    <button class="no" onclick="cancelarSangria()">Deixa pra lá</button>
+    <button class="yes" onclick="confirmarSangria()">Sei o que faço, registrar</button>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+"use strict";
+/* =====================================================================
+   CaixaCerto — app local-first. Sem servidor, sem API: o "backend" é o
+   banco do navegador (IndexedDB, com queda automática para localStorage
+   quando a página é aberta via file://).
+   Todo dinheiro trafega em CENTAVOS (inteiro). Formatação só na exibição.
+   ===================================================================== */
+
+/* ---------------------------------------------------------------- 1. DB */
+const DB = (() => {
+  const NOME='caixacerto', VER=2, STORES=['perfil','lancamentos','dividas','simulacoes','usuarios'];
+  let idb=null, modo='localStorage';
+
+  const lsKey = s => 'cc:'+s;
+  const lsAll = s => { try{ return JSON.parse(localStorage.getItem(lsKey(s))||'[]') }catch(e){ return [] } };
+  const lsSet = (s,arr) => localStorage.setItem(lsKey(s), JSON.stringify(arr));
+
+  function abrir(){
+    return new Promise(resolve=>{
+      if(!('indexedDB' in window)) return resolve();
+      let req;
+      try{ req = indexedDB.open(NOME,VER); }catch(e){ return resolve(); }
+      req.onupgradeneeded = e => {
+        const d = e.target.result;
+        STORES.forEach(s=>{ if(!d.objectStoreNames.contains(s)) d.createObjectStore(s,{keyPath:'id'}); });
+      };
+      req.onsuccess = e => { idb = e.target.result; modo='IndexedDB'; resolve(); };
+      req.onerror   = () => resolve();
+      req.onblocked = () => resolve();
+      setTimeout(resolve, 1200);           // file:// costuma travar aqui — cai pro localStorage
+    });
+  }
+
+  const tx = (s,rw) => idb.transaction(s, rw?'readwrite':'readonly').objectStore(s);
+  const req2p = r => new Promise((res,rej)=>{ r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error) });
+
+  return {
+    async init(){ await abrir(); return modo; },
+    get modo(){ return modo },
+
+    async all(store){
+      if(idb) return req2p(tx(store).getAll());
+      return lsAll(store);
+    },
+    async put(store,obj){
+      if(!obj.id) obj.id = (crypto.randomUUID ? crypto.randomUUID() : Date.now()+'-'+Math.random().toString(16).slice(2));
+      if(idb){ await req2p(tx(store,true).put(obj)); return obj; }
+      const arr=lsAll(store), i=arr.findIndex(x=>x.id===obj.id);
+      i>=0 ? arr[i]=obj : arr.push(obj);
+      lsSet(store,arr); return obj;
+    },
+    async del(store,id){
+      if(idb) return req2p(tx(store,true).delete(id));
+      lsSet(store, lsAll(store).filter(x=>x.id!==id));
+    },
+    async clear(store){
+      if(idb) return req2p(tx(store,true).clear());
+      lsSet(store,[]);
+    },
+    async clearAll(){ for(const s of STORES) await this.clear(s); },
+    stores: STORES,
+  };
+})();
+
+/* ------------------------------------------------ 1b. AUTENTICAÇÃO
+   Aviso honesto: sem servidor, toda autenticação roda no cliente e serve
+   como porta de entrada do protótipo, não como segurança real — quem abrir
+   o DevTools vê o banco. As senhas ainda assim nunca são guardadas em texto
+   puro: SHA-256 com salt aleatório e 5.000 iterações (PBKDF2 caseiro, porque
+   crypto.subtle não existe em file://).                                    */
+const SHA256 = (() => {
+  const K = new Uint32Array([
+    0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+    0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+    0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+    0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+    0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+    0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+    0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+    0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2]);
+  const rr = (x,n) => (x>>>n)|(x<<(32-n));
+  return function(msg){
+    const bytes = new TextEncoder().encode(msg);
+    const len = bytes.length, bits = len*8;
+    const total = (((len+8)>>6)+1)*64;
+    const buf = new Uint8Array(total);
+    buf.set(bytes); buf[len]=0x80;
+    new DataView(buf.buffer).setUint32(total-4, bits>>>0, false);
+    new DataView(buf.buffer).setUint32(total-8, Math.floor(bits/4294967296), false);
+
+    const H = new Uint32Array([0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19]);
+    const w = new Uint32Array(64), dv = new DataView(buf.buffer);
+    for(let i=0;i<total;i+=64){
+      for(let t=0;t<16;t++) w[t]=dv.getUint32(i+t*4,false);
+      for(let t=16;t<64;t++){
+        const s0 = rr(w[t-15],7)^rr(w[t-15],18)^(w[t-15]>>>3);
+        const s1 = rr(w[t-2],17)^rr(w[t-2],19)^(w[t-2]>>>10);
+        w[t] = (w[t-16]+s0+w[t-7]+s1)>>>0;
+      }
+      let [a,b,c,d,e,f,g,h] = H;
+      for(let t=0;t<64;t++){
+        const S1 = rr(e,6)^rr(e,11)^rr(e,25), ch = (e&f)^(~e&g);
+        const t1 = (h+S1+ch+K[t]+w[t])>>>0;
+        const S0 = rr(a,2)^rr(a,13)^rr(a,22), maj = (a&b)^(a&c)^(b&c);
+        const t2 = (S0+maj)>>>0;
+        h=g; g=f; f=e; e=(d+t1)>>>0; d=c; c=b; b=a; a=(t1+t2)>>>0;
+      }
+      H[0]=(H[0]+a)>>>0; H[1]=(H[1]+b)>>>0; H[2]=(H[2]+c)>>>0; H[3]=(H[3]+d)>>>0;
+      H[4]=(H[4]+e)>>>0; H[5]=(H[5]+f)>>>0; H[6]=(H[6]+g)>>>0; H[7]=(H[7]+h)>>>0;
+    }
+    return [...H].map(x=>x.toString(16).padStart(8,'0')).join('');
+  };
+})();
+
+const ITER = 5000;
+function novoSalt(){
+  const a = new Uint8Array(16);
+  (crypto?.getRandomValues ? crypto.getRandomValues(a) : a.forEach((_,i)=>a[i]=Math.floor(Math.random()*256)));
+  return [...a].map(b=>b.toString(16).padStart(2,'0')).join('');
+}
+function hashSenha(senha, salt){
+  let h = SHA256(salt+':'+senha);
+  for(let i=1;i<ITER;i++) h = SHA256(h+salt);
+  return h;
+}
+
+const ADMIN = { email:'henrique@softniels.com.br', senha:'abc$123', nome:'Henrique' };
+let usuarios = [], sessao = null, usuarioAtual = null;
+
+async function seedAdmin(){
+  usuarios = await DB.all('usuarios');
+  if(usuarios.length) return;
+  const salt = novoSalt();
+  await DB.put('usuarios',{
+    email: ADMIN.email, nome: ADMIN.nome, papel: 'admin',
+    salt, hash: hashSenha(ADMIN.senha, salt),
+    trocarSenha: true,                       // obrigatório no primeiro login
+    criadoEm: new Date().toISOString(), ultimoAcesso: null,
+  });
+  usuarios = await DB.all('usuarios');
+}
+
+/* ---- telas ---- */
+function telaLogin(erro){
+  document.getElementById('auth').classList.remove('hide');
+  document.getElementById('authStep').innerHTML = `
+    <h2>Entrar</h2>
+    <p class="l">Acesse com o seu e-mail e senha. Os dados ficam apenas neste computador.</p>
+    ${erro?`<div class="err">${erro}</div>`:''}
+    <div class="field"><label for="lgMail">E-mail</label>
+      <input id="lgMail" type="email" autocomplete="username" placeholder="voce@empresa.com.br" value="${ADMIN.email}" /></div>
+    <div class="field"><label for="lgSenha">Senha</label>
+      <input id="lgSenha" type="password" autocomplete="current-password" placeholder="••••••••"
+             onkeydown="if(event.key==='Enter')fazerLogin()" /></div>
+    <div class="nav"><button class="btn pri block" onclick="fazerLogin()">Entrar</button></div>
+    <div class="dica">Primeiro acesso? Use <b>${ADMIN.email}</b> com a senha provisória <b>${ADMIN.senha}</b> —
+      o sistema vai pedir uma senha nova na hora.</div>`;
+  setTimeout(()=>document.getElementById('lgSenha').focus(),120);
+}
+
+function telaTrocaSenha(obrigatoria, erro){
+  document.getElementById('auth').classList.remove('hide');
+  document.getElementById('authStep').innerHTML = `
+    <h2>${obrigatoria?'Crie a sua senha':'Trocar senha'}</h2>
+    <p class="l">${obrigatoria
+      ? 'Este é o seu primeiro acesso. A senha provisória precisa ser trocada antes de continuar.'
+      : 'Escolha uma nova senha para a sua conta.'}</p>
+    ${erro?`<div class="err">${erro}</div>`:''}
+    ${obrigatoria?'':`<div class="field"><label for="tsAtual">Senha atual</label>
+      <input id="tsAtual" type="password" autocomplete="current-password" /></div>`}
+    <div class="field"><label for="tsNova">Nova senha</label>
+      <input id="tsNova" type="password" autocomplete="new-password" oninput="forcaSenha()" placeholder="mín. 8 caracteres" /></div>
+    <div class="forca" id="forca"><i></i><i></i><i></i></div>
+    <div class="field"><label for="tsConf">Repita a nova senha</label>
+      <input id="tsConf" type="password" autocomplete="new-password" onkeydown="if(event.key==='Enter')trocarSenha(${!!obrigatoria})" /></div>
+    <div class="nav">
+      ${obrigatoria?'':'<button class="btn" onclick="cancelaTroca()">Cancelar</button>'}
+      <button class="btn pri block" onclick="trocarSenha(${!!obrigatoria})">Salvar senha</button>
+    </div>
+    <div class="dica">Use no mínimo 8 caracteres, misturando letras e números. Não pode ser igual à provisória.</div>`;
+  setTimeout(()=>document.getElementById('tsNova')?.focus(),120);
+}
+function forcaSenha(){
+  const v=document.getElementById('tsNova').value;
+  let n=0;
+  if(v.length>=8) n++;
+  if(/[a-zA-Z]/.test(v) && /\d/.test(v)) n++;
+  if(v.length>=12 || /[^\w\s]/.test(v)) n++;
+  document.querySelectorAll('#forca i').forEach((el,i)=>{
+    el.className = i<n ? 'on'+n : '';
+  });
+}
+
+/* ---- ações ---- */
+async function fazerLogin(){
+  const email=document.getElementById('lgMail').value.trim().toLowerCase();
+  const senha=document.getElementById('lgSenha').value;
+  if(!email||!senha) return telaLogin('Preencha e-mail e senha.');
+  usuarios = await DB.all('usuarios');
+  const u = usuarios.find(x=>x.email.toLowerCase()===email);
+  if(!u || u.hash !== hashSenha(senha, u.salt)) return telaLogin('E-mail ou senha incorretos.');
+
+  usuarioAtual = u;
+  if(u.trocarSenha) return telaTrocaSenha(true);
+  await entrar(u);
+}
+async function entrar(u){
+  u.ultimoAcesso = new Date().toISOString();
+  await DB.put('usuarios',u);
+  usuarioAtual = u;
+  sessao = { email:u.email, em:Date.now() };
+  sessionStorage.setItem('cc:sessao', JSON.stringify(sessao));
+  document.getElementById('auth').classList.add('hide');
+  await iniciarApp();
+  toast('Bem-vindo, <b>'+u.nome+'</b>');
+}
+async function trocarSenha(obrigatoria){
+  const nova=document.getElementById('tsNova').value, conf=document.getElementById('tsConf').value;
+  const atual=obrigatoria?null:document.getElementById('tsAtual').value;
+  if(!obrigatoria && usuarioAtual.hash !== hashSenha(atual||'', usuarioAtual.salt))
+    return telaTrocaSenha(obrigatoria,'A senha atual está incorreta.');
+  if(nova.length<8)  return telaTrocaSenha(obrigatoria,'A nova senha precisa ter pelo menos 8 caracteres.');
+  if(nova!==conf)    return telaTrocaSenha(obrigatoria,'As senhas não conferem.');
+  if(usuarioAtual.hash === hashSenha(nova, usuarioAtual.salt))
+    return telaTrocaSenha(obrigatoria,'A nova senha não pode ser igual à anterior.');
+
+  usuarioAtual.salt = novoSalt();
+  usuarioAtual.hash = hashSenha(nova, usuarioAtual.salt);
+  usuarioAtual.trocarSenha = false;
+  await DB.put('usuarios', usuarioAtual);
+  usuarios = await DB.all('usuarios');
+  if(obrigatoria || !sessao) { await entrar(usuarioAtual); }
+  else { document.getElementById('auth').classList.add('hide'); render(); toast('Senha atualizada'); }
+}
+function cancelaTroca(){ document.getElementById('auth').classList.add('hide'); }
+function abreTrocaSenha(){ telaTrocaSenha(false); }
+function sair(){
+  sessionStorage.removeItem('cc:sessao');
+  sessao=null; usuarioAtual=null;
+  telaLogin();
+}
+
+/* ---- gestão de usuários (só admin) ---- */
+function renderUsuarios(){
+  const chip=document.getElementById('userChip');
+  if(usuarioAtual){
+    const ini = usuarioAtual.nome.trim().slice(0,2).toUpperCase();
+    chip.innerHTML = `<span class="av">${ini}</span>${usuarioAtual.nome}<button onclick="sair()">Sair</button>`;
+  }
+  const admin = usuarioAtual?.papel==='admin';
+  document.getElementById('meuPapel').textContent = admin ? 'Você é administrador' : 'Acesso padrão';
+  document.getElementById('formUsuario').classList.toggle('hide', !admin);
+  document.getElementById('listaUsuarios').innerHTML = usuarios.map(u=>`
+    <div class="row" style="cursor:default">
+      <div class="ic">${u.papel==='admin'?'🛡️':'👤'}</div>
+      <div class="t"><b>${u.nome} ${u.papel==='admin'?'<span class="badge-adm">admin</span>':''}
+        ${u.trocarSenha?'<span class="flag">senha provisória</span>':''}</b>
+        <small>${u.email} · ${u.ultimoAcesso?'último acesso '+new Date(u.ultimoAcesso).toLocaleString('pt-BR'):'nunca acessou'}</small></div>
+      ${admin && u.email!==usuarioAtual.email ? `<button class="x" onclick="delUsuario('${u.id}')" title="Remover">×</button>` : ''}
+    </div>`).join('');
+}
+async function addUsuario(){
+  const nome=document.getElementById('uNome').value.trim();
+  const email=document.getElementById('uEmail').value.trim().toLowerCase();
+  const senha=document.getElementById('uSenha').value;
+  if(!nome||!email||senha.length<6) return toast('Nome, e-mail e senha de 6+ caracteres');
+  if(usuarios.some(u=>u.email.toLowerCase()===email)) return toast('Já existe usuário com esse e-mail');
+  const salt=novoSalt();
+  await DB.put('usuarios',{ email, nome, papel:'usuario', salt, hash:hashSenha(senha,salt),
+                            trocarSenha:true, criadoEm:new Date().toISOString(), ultimoAcesso:null });
+  usuarios = await DB.all('usuarios');
+  document.getElementById('uNome').value=''; document.getElementById('uEmail').value=''; document.getElementById('uSenha').value='';
+  renderUsuarios(); toast('Usuário criado — vai trocar a senha no 1º acesso');
+}
+async function delUsuario(id){
+  if(!confirm('Remover este usuário?')) return;
+  await DB.del('usuarios',id);
+  usuarios = await DB.all('usuarios');
+  renderUsuarios(); toast('Usuário removido');
+}
+
+/* ------------------------------------------------- 2. estado + helpers */
+let perfil = null;                 // { id:'me', nome, negocio, custoVida, proLabore, despesasFixas }
+let lancamentos = [];              // { id, ts, desc, kind, valor(centavos, sempre positivo), via, over }
+let dividas = [];                  // { id, nome, saldo(centavos), taxa(%a.m.) }
+let simulacoes = [];
+let periodo = new Date().toISOString().slice(0,7);   // 'YYYY-MM'
+let kindAtual = 'revenue', editandoId = null, pendente = null;
+
+const KIND = {
+  revenue : {rot:'Venda / Entrada',          sinal:+1, cls:'e-revenue'},
+  cogs    : {rot:'Custo do Produto',         sinal:-1, cls:'e-cogs'},
+  opex    : {rot:'Despesa da Empresa',       sinal:-1, cls:'e-opex'},
+  personal: {rot:'Gasto Pessoal / Retirada', sinal:-1, cls:'e-personal'},
+};
+
+const fmt      = c => (c/100).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const money    = c => 'R$ '+fmt(c);
+const centavos = s => {
+  const t = String(s).replace(/[^\d,.-]/g,'').replace(/\./g,'').replace(',','.');
+  return Math.round((parseFloat(t)||0)*100);
+};
+const numero   = s => parseFloat(String(s).replace(',','.'))||0;
+const mesDe    = ts => ts.slice(0,7);
+const hojeISO  = () => new Date().toISOString().slice(0,10);
+const doMes    = () => lancamentos.filter(l => mesDe(l.ts)===periodo);
+const somaK    = (arr,...ks) => arr.filter(l=>ks.includes(l.kind)).reduce((s,l)=>s+l.valor,0);
+
+function toast(msg){
+  const t=document.getElementById('toast'); t.innerHTML=msg; t.classList.add('on');
+  clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('on'),2600);
+}
+function labelMes(p){
+  const [a,m]=p.split('-');
+  return new Date(+a,+m-1,1).toLocaleDateString('pt-BR',{month:'long',year:'numeric'});
+}
+function dataCurta(ts){
+  const d=new Date(ts+'T12:00:00'), hoje=new Date(), ontem=new Date(Date.now()-864e5);
+  const eq=(a,b)=>a.toDateString()===b.toDateString();
+  if(eq(d,hoje))  return 'Hoje';
+  if(eq(d,ontem)) return 'Ontem';
+  return d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'});
+}
+/* máscara de moeda: digita só números, o campo formata sozinho */
+function aplicaMascaras(){
+  document.querySelectorAll('input.money').forEach(el=>{
+    if(el._mk) return; el._mk=true; el.inputMode='decimal';
+    el.addEventListener('input',()=>{
+      const d=el.value.replace(/\D/g,'');
+      el.value = d ? (parseInt(d,10)/100).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}) : '';
+    });
+  });
+}
+
+/* ------------------------------------------------------- 3. navegação */
+const ABAS=['Painel','Posso comprar?','Juros e multas','Pró-labore','Dados'];
+function montaTabs(){
+  document.getElementById('tabs').innerHTML = ABAS.map((t,i)=>
+    `<button role="tab" aria-selected="${i===0}" onclick="irPara(${i})">${t}</button>`).join('');
+}
+function irPara(i){
+  document.querySelectorAll('.view').forEach((v,k)=>v.classList.toggle('on',k===i));
+  document.querySelectorAll('#tabs button').forEach((b,k)=>b.setAttribute('aria-selected',k===i));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function mudaMes(delta){
+  const [a,m]=periodo.split('-').map(Number);
+  const d=new Date(a,m-1+delta,1);
+  periodo=d.toISOString().slice(0,7);
+  render();
+}
+
+/* --------------------------------------------------- 4. ONBOARDING */
+const onb = { passo:0, negocio:'', custoVida:0, faturamento:0, exemplo:true };
+
+function abreOnboarding(){ document.getElementById('onb').classList.remove('hide'); passoOnb(0); }
+function passoOnb(p){
+  onb.passo=p;
+  document.querySelectorAll('#onb .dots i').forEach((d,i)=>d.classList.toggle('on',i<=p));
+  const el=document.getElementById('onbStep');
+  const negocios=[['salao','💇 Salão / Barbearia'],['comida','🍲 Comida / Delivery'],['loja','🛍️ Loja / Revenda'],['servico','🔧 Serviços'],['costura','🧵 Ateliê / Costura'],['outro','✨ Outro']];
+
+  if(p===0) el.innerHTML=`
+    <h2>Bem-vindo ao CaixaCerto</h2>
+    <p class="l">Em 4 perguntas eu descubro quanto você realmente lucra — e separo o dinheiro da sua casa do dinheiro da empresa.</p>
+    <div class="field"><label>Como te chamo?</label><input id="oNome" placeholder="Seu nome" value="${perfil?.nome||''}" /></div>
+    <div class="nav"><button class="btn pri block" onclick="passoOnb(1)">Começar</button></div>`;
+
+  if(p===1){
+    onb.nome = document.getElementById('oNome')?.value.trim() || onb.nome || 'Empreendedor';
+    el.innerHTML=`
+    <h2>O que você faz?</h2>
+    <p class="l">Isso ajusta as categorias e os exemplos que aparecem no app.</p>
+    <div class="chips" id="oNeg">${negocios.map(([k,l])=>
+      `<button data-k="${k}" aria-pressed="${onb.negocio===k}" onclick="escolheNegocio('${k}')">${l}</button>`).join('')}</div>
+    <div class="nav"><button class="btn" onclick="passoOnb(0)">Voltar</button><button class="btn pri block" onclick="passoOnb(2)">Continuar</button></div>`;
+  }
+
+  if(p===2) el.innerHTML=`
+    <h2>Quanto custa a sua casa por mês?</h2>
+    <p class="l">Aluguel, mercado, contas, escola. Não precisa ser exato — dá pra ajustar depois. É o número mais importante daqui.</p>
+    <div class="field"><input id="oVida" class="money big" placeholder="0,00" value="${onb.custoVida?fmt(onb.custoVida):''}" /></div>
+    <div class="nav"><button class="btn" onclick="passoOnb(1)">Voltar</button><button class="btn pri block" onclick="guardaVida()">Continuar</button></div>`;
+
+  if(p===3) el.innerHTML=`
+    <h2>Quanto entrou no último mês?</h2>
+    <p class="l">Só o que a empresa faturou, mais ou menos. Com isso eu calculo o seu pró-labore.</p>
+    <div class="field"><input id="oFat" class="money big" placeholder="0,00" value="${onb.faturamento?fmt(onb.faturamento):''}" /></div>
+    <label class="chk"><input type="checkbox" id="oEx" ${onb.exemplo?'checked':''} />
+      Começar com alguns lançamentos de exemplo, pra eu ver o app funcionando</label>
+    <div class="nav"><button class="btn" onclick="passoOnb(2)">Voltar</button><button class="btn pri block" onclick="finalizaOnb()">Ver meu resultado</button></div>`;
+
+  if(p===4){
+    const base=onb.custoVida*1.15, teto=Math.round(onb.faturamento*0.55*0.6), sug=Math.max(0,Math.min(base,teto));
+    onb.sugestao=Math.round(sug);
+    el.innerHTML=`
+    <h2>Seu pró-labore sugerido</h2>
+    <p class="l">${teto<base
+      ? `Sua casa custa ${money(onb.custoVida)}, mas pelo que a empresa fatura hoje o máximo saudável é ${money(Math.max(0,teto))}. Faltam ${money(Math.max(0,base-teto))} por mês — vamos trabalhar isso.`
+      : `Custo de vida ${money(onb.custoVida)} + 15% de colchão. A empresa aguenta esse valor com folga.`}</p>
+    <div class="sug" style="margin:0 0 18px"><div class="l">Salário fixo mensal</div><div class="v">${money(onb.sugestao)}</div>
+      <p>Tudo que você tirar acima disso a trava Anti-Sangria vai avisar.</p></div>
+    <div class="field"><label>Quer ajustar?</label><input id="oPro" class="money" value="${fmt(onb.sugestao)}" /></div>
+    <div class="nav"><button class="btn pri block" onclick="gravaPerfil()">Começar a usar</button></div>`;
+  }
+  aplicaMascaras();
+}
+function escolheNegocio(k){
+  onb.negocio=k;
+  document.querySelectorAll('#oNeg button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.k===k));
+}
+function guardaVida(){
+  onb.custoVida = centavos(document.getElementById('oVida').value);
+  if(!onb.custoVida) return toast('Coloque um valor pra continuar');
+  passoOnb(3);
+}
+function finalizaOnb(){
+  onb.faturamento = centavos(document.getElementById('oFat').value);
+  onb.exemplo = document.getElementById('oEx').checked;
+  if(!onb.faturamento) return toast('Coloque um valor pra continuar');
+  passoOnb(4);
+}
+async function gravaPerfil(){
+  const pro = centavos(document.getElementById('oPro').value) || onb.sugestao;
+  perfil = { id:'me', nome:onb.nome, negocio:onb.negocio||'outro',
+             custoVida:onb.custoVida, proLabore:pro,
+             despesasFixas: Math.round(onb.faturamento*0.25), criadoEm:new Date().toISOString() };
+  await DB.put('perfil', perfil);
+  if(onb.exemplo) await semear(true);
+  document.getElementById('onb').classList.add('hide');
+  await carregar(); render();
+  toast('Tudo pronto, <b>'+perfil.nome+'</b>! Seu painel está salvo no navegador.');
+}
+
+/* ---------------------------------------------------- 5. CRUD / boot */
+async function carregar(){
+  const [p,l,d,s,u] = await Promise.all([DB.all('perfil'),DB.all('lancamentos'),DB.all('dividas'),DB.all('simulacoes'),DB.all('usuarios')]);
+  perfil = p[0] || null; usuarios = u;
+  // ordena por data do lançamento e, dentro do mesmo dia, pelo momento em que foi criado
+  lancamentos = l.sort((a,b)=> b.ts.localeCompare(a.ts) || String(b.criadoEm||'').localeCompare(String(a.criadoEm||'')));
+  dividas = d; simulacoes = s.sort((a,b)=>b.ts.localeCompare(a.ts));
+}
+
+function abrir(id){
+  editandoId = id || null;
+  const l = id ? lancamentos.find(x=>x.id===id) : null;
+  document.getElementById('mTitulo').textContent = l ? 'Editar lançamento' : 'Lançamento rápido';
+  document.getElementById('valor').value = l ? fmt(l.valor) : '';
+  document.getElementById('desc').value  = l ? l.desc : '';
+  document.getElementById('data').value  = l ? l.ts : hojeISO();
+  kindAtual = l ? l.kind : 'revenue';
+  document.querySelectorAll('#tipos button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.k===kindAtual));
+  document.getElementById('btnExcluir').classList.toggle('hide', !l);
+  document.getElementById('modal').classList.add('on');
+  document.getElementById('scrim').classList.add('on');
+  if(!l) setTimeout(()=>document.getElementById('valor').focus(),320);
+}
+function fechar(){
+  document.getElementById('modal').classList.remove('on');
+  document.getElementById('scrim').classList.remove('on');
+  editandoId=null;
+}
+document.getElementById('tipos').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  kindAtual=b.dataset.k;
+  [...e.currentTarget.children].forEach(x=>x.setAttribute('aria-pressed',x===b));
+});
+
+async function salvarLanc(){
+  const valor = centavos(document.getElementById('valor').value);
+  const desc  = document.getElementById('desc').value.trim();
+  const ts    = document.getElementById('data').value || hojeISO();
+  if(!valor || !desc) return toast('Preencha valor e descrição');
+
+  const obj = { id:editandoId||undefined, ts, desc, kind:kindAtual, valor, via:'app', over:false };
+  const anterior = editandoId ? lancamentos.find(x=>x.id===editandoId) : null;
+  const jaUsado = somaK(doMes().filter(x=>x.id!==editandoId),'personal');
+
+  if(kindAtual==='personal' && jaUsado+valor > perfil.proLabore){
+    return travaSangria(obj, jaUsado, valor);
+  }
+  await grava(obj, !anterior);
+}
+
+async function grava(obj, isNovo){
+  if(!obj.criadoEm) obj.criadoEm = new Date().toISOString();
+  const salvo = await DB.put('lancamentos', obj);
+  await carregar(); fechar(); render(salvo.id);
+  toast(isNovo===false ? 'Lançamento atualizado' : 'Lançado: <b>'+money(salvo.valor)+'</b>');
+}
+
+async function excluirLanc(){
+  if(!editandoId) return;
+  await DB.del('lancamentos', editandoId);
+  await carregar(); fechar(); render();
+  toast('Lançamento excluído');
+}
+
+/* ------------------------------------------- 6. trava Anti-Sangria */
+function travaSangria(obj, usado, valor){
+  pendente = obj;
+  fechar();
+  const exc = usado + valor - perfil.proLabore;
+  const m = doMes();
+  const caixa = somaK(m,'revenue') - somaK(m,'cogs','opex') - perfil.proLabore - exc;
+  document.getElementById('sgUsado').textContent   = money(usado);
+  document.getElementById('sgPro').textContent     = money(perfil.proLabore);
+  document.getElementById('sgNovo').textContent    = money(valor);
+  document.getElementById('sgExc').textContent     = money(exc);
+  document.getElementById('sgImpacto').textContent = money(caixa);
+  document.getElementById('sangria').classList.add('on');
+}
+function cancelarSangria(){
+  pendente=null;
+  document.getElementById('sangria').classList.remove('on');
+  toast('Boa decisão — o dinheiro fica na empresa');
+}
+async function confirmarSangria(){
+  document.getElementById('sangria').classList.remove('on');
+  if(pendente){ pendente.over = true; await grava(pendente); }   // fica marcado no relatório
+  pendente=null;
+}
+
+/* ------------------------------------ 7. parser de IA do WhatsApp */
+async function simularWpp(){
+  const el=document.getElementById('wppTxt'), t=el.value.toLowerCase().trim();
+  if(!t) return;
+  const m=t.match(/(\d+[.,]?\d*)/);
+  if(!m) return toast('Não achei um valor nessa frase');
+  const valor = Math.round(numero(m[1])*100);
+
+  const entrada = /(recebi|entrou|vendi|caiu|pix de|ganhei|faturei)/.test(t);
+  const pessoal = /(almo[çc]o|mercado|casa|escola|roupa|farm[áa]cia|pessoal|netflix|shopping|jantar|lanche)/.test(t);
+  const insumo  = /(tecido|material|insumo|mercadoria|estoque|linha|z[íi]per|aviamento|fornecedor|tinta)/.test(t);
+  const kind = entrada?'revenue' : pessoal?'personal' : insumo?'cogs' : 'opex';
+
+  const obj={ ts:hojeISO(), desc:t.charAt(0).toUpperCase()+t.slice(1), kind, valor, via:'wpp', over:false };
+  el.value='';
+  const jaUsado = somaK(doMes(),'personal');
+  if(kind==='personal' && jaUsado+valor > perfil.proLabore) return travaSangria(obj, jaUsado, valor);
+  await grava(obj);
+}
+
+/* --------------------------------------------------- 8. RENDER */
+function render(destaque){
+  if(!perfil) return;
+  document.getElementById('pLabel').textContent = labelMes(periodo);
+  document.getElementById('dbInfo').textContent = DB.modo + ' · ' + lancamentos.length + ' lançamentos';
+
+  const m = doMes();
+  const fat=somaK(m,'revenue'), cogs=somaK(m,'cogs'), pj=somaK(m,'cogs','opex'), pf=somaK(m,'personal');
+  const lucro = fat - pj - perfil.proLabore;
+  const pessoal = perfil.proLabore - pf;
+  const pct = Math.min(100, Math.round(pf/Math.max(perfil.proLabore,1)*100));
+
+  document.getElementById('heroHi').textContent = `Olá, ${perfil.nome} 👋 — ${labelMes(periodo)}`;
+  document.getElementById('heroTitle').textContent =
+      m.length===0                ? 'Nenhum lançamento neste mês ainda'
+    : pf > perfil.proLabore       ? 'Atenção: você passou do seu pró-labore este mês'
+    : lucro >= 0                  ? 'Seu dinheiro está separado e sob controle'
+                                  : 'Contas separadas — mas a empresa fechou no vermelho';
+  document.getElementById('k-fat').textContent     = money(fat);
+  document.getElementById('k-lucro').textContent   = money(lucro);
+  document.getElementById('k-pessoal').textContent = money(pessoal);
+  document.getElementById('k-vendas').textContent  = m.filter(l=>l.kind==='revenue').length;
+  document.getElementById('wppHoje').textContent   = lancamentos.filter(l=>l.via==='wpp'&&l.ts===hojeISO()).length;
+
+  /* lista */
+  document.getElementById('linhas').innerHTML = m.length ? m.map(l=>{
+    const neg = KIND[l.kind].sinal < 0;
+    return `<div class="row ${destaque===l.id?'new':''}" onclick="abrir('${l.id}')">
+      <div class="ic">${l.via==='wpp'?'💬':'📝'}</div>
+      <div class="t"><b>${l.desc}${l.over?'<span class="flag">acima do pró-labore</span>':''}</b>
+        <small><em class="${KIND[l.kind].cls}">${KIND[l.kind].rot}</em> · ${dataCurta(l.ts)}</small></div>
+      <div class="v ${neg?'neg':'pos'}">${neg?'−':'+'} ${money(l.valor)}</div>
+    </div>`;
+  }).join('') : `<div class="empty">Nada lançado em ${labelMes(periodo)}.<br>Toque em <b>Lançar em 30s</b> ou escreva pro "WhatsApp" aqui embaixo.</div>`;
+
+  /* termômetro */
+  const separacao  = pf<=perfil.proLabore ? 40 : Math.max(0,40-((pf-perfil.proLabore)/perfil.proLabore*80));
+  const margemPts  = fat>0 ? Math.max(0,Math.min(30,(lucro/fat)*100)) : 0;   // 30% de margem = nota cheia
+  const diasComLanc= new Set(m.map(l=>l.ts)).size;                           // constância = dias, não volume
+  const constancia = Math.min(30, diasComLanc*2.5);
+  const nota = Math.round(separacao+margemPts+constancia);
+  document.getElementById('scoreN').innerHTML = `${nota} <i>/ 100 · ${nota>=75?'Saudável':nota>=50?'Atenção':'Crítico'}</i>`;
+  document.getElementById('scoreBar').style.width = nota+'%';
+  const med=(id,on)=>document.getElementById(id).classList.toggle('off',!on);
+  med('m1', m.length>0 && pf<=perfil.proLabore);
+  med('m2', pf<=perfil.proLabore);
+  med('m3', dividas.length===0);
+  med('m4', lucro >= perfil.despesasFixas);
+
+  /* projeção: usa a margem operacional real do mês */
+  const margemOp = fat>0 ? (fat-cogs)/fat : .6;
+  const geracao  = fat*margemOp - perfil.despesasFixas - perfil.proLabore;
+  const proj=[]; let s=lucro;
+  const [ay,am]=periodo.split('-').map(Number);
+  const labels=[0,1,2,3].map(i=>new Date(ay,am-1+i,1).toLocaleDateString('pt-BR',{month:'short'}).replace('.',''));
+  for(let i=0;i<4;i++){ proj.push(s); s+=geracao; }
+  chart('chart','chartLab',proj,labels);
+
+  /* pró-labore */
+  document.getElementById('pcVida').value  = fmt(perfil.custoVida);
+  document.getElementById('pcPro').value   = fmt(perfil.proLabore);
+  document.getElementById('pcFixas').value = fmt(perfil.despesasFixas);
+  document.getElementById('pcA').textContent = money(perfil.proLabore);
+  document.getElementById('pcB').textContent = money(pf);
+  document.getElementById('pcC').textContent = money(perfil.proLabore-pf);
+  const bar=document.getElementById('pcBar');
+  bar.style.width = pct+'%';
+  bar.style.background = pf>perfil.proLabore ? 'linear-gradient(90deg,#C0392B,#E4685A)' : '';
+  document.getElementById('pcMsg').textContent = pf>perfil.proLabore
+    ? `Você já passou ${money(pf-perfil.proLabore)} do combinado. Esse dinheiro saiu do caixa da empresa.`
+    : `Você usou ${pct}% do seu salário este mês. Está dentro do combinado.`;
+
+  calcPro(); simular(); calcJuros(); calcParc(); filaDividas(); histSim(); statsDados(); renderUsuarios();
+  aplicaMascaras();
+}
+
+function chart(idC,idL,vals,labels){
+  const max=Math.max(...vals.map(Math.abs),1);
+  document.getElementById(idC).innerHTML = vals.map(v=>
+    `<div><em>${v<0?'−':''}${fmt(Math.abs(v)).split(',')[0]}</em>
+      <i class="${v<0?'neg':''}" style="height:${Math.max(5,Math.abs(v)/max*100)}%"></i></div>`).join('');
+  document.getElementById(idL).innerHTML = labels.map(l=>`<span>${l}</span>`).join('');
+}
+
+/* ------------------------------------------ 9. posso comprar? */
+function ctxCaixa(){
+  const m=doMes();
+  const fat=somaK(m,'revenue'), cogs=somaK(m,'cogs');
+  const margemOp = fat>0 ? (fat-cogs)/fat : .6;
+  return {
+    fat, margemOp,
+    caixaPJ : fat - somaK(m,'cogs','opex') - perfil.proLabore,
+    caixaPF : perfil.proLabore - somaK(m,'personal'),
+    geracao : fat*margemOp - perfil.despesasFixas - perfil.proLabore,
+  };
+}
+let ultimaSim=null;
+function simular(){
+  if(!perfil) return;
+  const valor=centavos(document.getElementById('cValor').value);
+  const quem=document.getElementById('cQuem').value;
+  const n=parseInt(document.getElementById('cParc').value,10);
+  const c=ctxCaixa();
+  const caixaHoje = quem==='pj' ? c.caixaPJ : c.caixaPF;
+  const geracao   = quem==='pj' ? c.geracao : Math.round(perfil.proLabore*.15);
+  const parcela   = Math.round(valor/n);
+
+  const saldos=[]; let s=caixaHoje;
+  for(let i=1;i<=3;i++){ s += geracao - (i<=n?parcela:0); saldos.push(s); }
+  const pior=Math.min(...saldos), reserva=Math.max(30000, Math.round(perfil.despesasFixas*.5));
+
+  let cls,titulo,texto,dicas;
+  if(caixaHoje-valor>=reserva){ cls='ok'; titulo='Pode comprar à vista ✅';
+    texto=`Depois de pagar ${money(valor)} você ainda fica com ${money(caixaHoje-valor)} de folga.`;
+    dicas=['Peça desconto à vista — costuma render 5% a 10%.','Registre na hora, pra não sumir do caixa.']; }
+  else if(pior>=0){ cls='warn'; titulo=`Só parcelando em ${n}x ⚠️`;
+    texto=`À vista você ficaria no vermelho. Em ${n}x (${money(parcela)}/mês) o caixa aguenta, mas o mês mais apertado fecha com só ${money(pior)}.`;
+    dicas=['Não pegue outra parcela em cima dessa.','Só aceite se o parcelamento for sem juros.']; }
+  else { cls='no'; titulo='Melhor esperar ❌';
+    texto=`Mesmo em ${n}x o caixa fica negativo em ${money(Math.abs(pior))} no pior mês. Comprar agora vira dívida cara depois.`;
+    dicas=[`Junte por ${Math.ceil(valor/Math.max(geracao,1))} meses e compre à vista.`,'Ou reduza o valor da compra pra caber na folga mensal.']; }
+
+  ultimaSim={ tipo:'compra', valor, quem, n, veredito:titulo, cls };
+  document.getElementById('cVeredito').innerHTML=`
+    <div class="verdict ${cls}">
+      <div class="k">${titulo}</div><p>${texto}</p>
+      <ul>${dicas.map(d=>`<li>${d}</li>`).join('')}</ul>
+      <div class="mini">
+        <div><div class="l">Caixa hoje</div><div class="n">${money(caixaHoje)}</div></div>
+        <div><div class="l">Parcela</div><div class="n">${money(parcela)}</div></div>
+        <div><div class="l">Pior mês</div><div class="n" style="color:${pior<0?'var(--danger)':'var(--green)'}">${money(pior)}</div></div>
+      </div>
+    </div>`;
+  chart('cProj','cProjLab',saldos,['+1 mês','+2 meses','+3 meses']);
+}
+async function salvarSimulacao(){
+  if(!ultimaSim) return;
+  await DB.put('simulacoes',{ ts:new Date().toISOString(), ...ultimaSim });
+  await carregar(); histSim(); toast('Consulta salva no banco');
+}
+function histSim(){
+  const el=document.getElementById('histSim');
+  el.innerHTML = simulacoes.length ? simulacoes.slice(0,8).map(s=>`
+    <div class="row" style="cursor:default">
+      <div class="ic">${s.cls==='ok'?'✅':s.cls==='warn'?'⚠️':'❌'}</div>
+      <div class="t"><b>${s.tipo==='compra'?money(s.valor)+' · '+(s.quem==='pj'?'empresa':'pessoal')+' · '+s.n+'x':s.veredito}</b>
+        <small>${s.veredito} · ${new Date(s.ts).toLocaleDateString('pt-BR')}</small></div>
+      <button class="x" onclick="delSim('${s.id}')" title="Remover">×</button>
+    </div>`).join('') : `<div class="empty">Nenhuma consulta salva ainda.</div>`;
+}
+async function delSim(id){ await DB.del('simulacoes',id); await carregar(); histSim(); }
+
+/* ------------------------------------------------ 10. juros */
+function calcJuros(){
+  const p=centavos(document.getElementById('jValor').value);
+  const dias=parseInt(document.getElementById('jDias').value,10)||0;
+  const multaP=numero(document.getElementById('jMulta').value)/100;
+  const moraP=numero(document.getElementById('jMora').value)/100;
+  const multa=Math.round(p*multaP), mora=Math.round(p*(moraP/30)*dias);
+  const custo=multa+mora, total=p+custo;
+  const pctCusto=p>0?custo/p*100:0, porDia=dias>0?Math.round(custo/dias):0;
+  const w=v=>Math.max(0,v/Math.max(total,1)*100);
+
+  document.getElementById('jRes').innerHTML=`
+    <div class="hh"><div class="t">Valor atualizado hoje</div><div class="v">${money(total)}</div></div>
+    <div class="line"><span>Valor original</span><b>${money(p)}</b></div>
+    <div class="line"><span>Multa (${(multaP*100).toFixed(1)}%)</span><b style="color:var(--warn)">+ ${money(multa)}</b></div>
+    <div class="line"><span>Juros de mora · ${dias} dias</span><b style="color:var(--danger)">+ ${money(mora)}</b></div>
+    <div class="line"><span style="color:var(--text);font-weight:700">Custo real do atraso</span>
+      <b style="color:var(--danger)">${money(custo)} (${pctCusto.toFixed(1)}%)</b></div>
+    <div class="line"><span>Está custando por dia</span><b>${money(porDia)}</b></div>
+    <div class="bar">
+      <span style="width:${w(p)}%;background:#2F4F42">principal</span>
+      <span style="width:${w(multa)}%;background:#D9A441"></span>
+      <span style="width:${w(mora)}%;background:#C0392B">juros</span>
+    </div>`;
+}
+/* taxa efetiva de um parcelamento Price, por bisseção (IRR do fluxo) */
+function taxaPrice(pv,pmt,n){
+  if(pmt*n<=pv) return 0;
+  let lo=0,hi=1;
+  for(let k=0;k<80;k++){ const i=(lo+hi)/2; const val=pmt*(1-Math.pow(1+i,-n))/i; if(val>pv) lo=i; else hi=i; }
+  return (lo+hi)/2;
+}
+function totalAtualizado(){
+  const p=centavos(document.getElementById('jValor').value);
+  const dias=parseInt(document.getElementById('jDias').value,10)||0;
+  return p + Math.round(p*numero(document.getElementById('jMulta').value)/100)
+           + Math.round(p*(numero(document.getElementById('jMora').value)/100/30)*dias);
+}
+function calcParc(){
+  const n=parseInt(document.getElementById('pN').value,10)||1;
+  const pmt=centavos(document.getElementById('pV').value);
+  const pv=totalAtualizado();
+  const total=pmt*n, juros=total-pv;
+  const i=taxaPrice(pv,pmt,n), aa=(Math.pow(1+i,12)-1)*100;
+  const caro=aa>60;
+  document.getElementById('pRes').innerHTML=`
+    <div class="verdict ${caro?'no':(aa>25?'warn':'ok')}">
+      <div class="k">${caro?'Parcelamento caro ❌':(aa>25?'Aceitável, com atenção ⚠️':'Parcelamento justo ✅')}</div>
+      <p>Você pagaria <b>${money(total)}</b> por uma dívida de <b>${money(pv)}</b> — ou seja, <b>${money(juros)}</b> só de juros.</p>
+      <div class="mini">
+        <div><div class="l">Taxa efetiva</div><div class="n">${(i*100).toFixed(2)}% a.m.</div></div>
+        <div><div class="l">Equivale a</div><div class="n" style="color:${caro?'var(--danger)':'var(--green)'}">${aa.toFixed(1)}% a.a.</div></div>
+        <div><div class="l">Juros totais</div><div class="n" style="color:var(--danger)">${money(juros)}</div></div>
+      </div>
+      <ul><li>${caro?'Procure um empréstimo com taxa menor ou negocie desconto à vista.':'Se couber na folga mensal do simulador, pode seguir.'}</li>
+          <li>Regra do CaixaCerto: a parcela não pode passar de 20% do seu lucro real.</li></ul>
+    </div>`;
+}
+async function addDivida(){
+  const nome=document.getElementById('dvNome').value.trim();
+  const saldo=centavos(document.getElementById('dvSaldo').value);
+  const taxa=numero(document.getElementById('dvTaxa').value);
+  if(!nome||!saldo) return toast('Preencha nome e saldo da dívida');
+  await DB.put('dividas',{nome,saldo,taxa});
+  document.getElementById('dvNome').value=''; document.getElementById('dvSaldo').value='';
+  await carregar(); render(); toast('Dívida salva');
+}
+async function addDividaDoBoleto(){
+  await DB.put('dividas',{ nome:'Boleto atrasado', saldo:totalAtualizado(), taxa:numero(document.getElementById('jMora').value) });
+  await carregar(); render(); toast('Boleto entrou na fila de dívidas');
+}
+async function delDivida(id){ await DB.del('dividas',id); await carregar(); render(); toast('Dívida removida'); }
+
+function filaDividas(){
+  const lista=dividas.map(d=>({...d,dia:Math.round(d.saldo*(d.taxa/100)/30)})).sort((a,b)=>b.dia-a.dia);
+  document.getElementById('fila').innerHTML = lista.length ? lista.map((d,i)=>`
+    <div class="debt">
+      <div class="rank">${i+1}</div>
+      <div class="i"><b>${d.nome}</b><small>${money(d.saldo)} · ${d.taxa.toFixed(1)}% ao mês</small></div>
+      <div class="c">${money(d.dia)}<small>por dia</small></div>
+      <button class="x" onclick="delDivida('${d.id}')" title="Remover">×</button>
+    </div>`).join('') : `<div class="empty">Nenhuma dívida cadastrada. 🎉<br>Se tiver boleto atrasado, cadastre embaixo pra saber qual pagar primeiro.</div>`;
+  const dia=lista.reduce((s,d)=>s+d.dia,0);
+  document.getElementById('sangriaDia').textContent = money(dia);
+  document.getElementById('sangria30').textContent  = money(dia*30);
+}
+
+/* ------------------------------------------- 11. pró-labore */
+function calcPro(){
+  if(!perfil) return;
+  const vida=centavos(document.getElementById('pcVida').value);
+  const pro =centavos(document.getElementById('pcPro').value)||1;
+  const c=ctxCaixa();
+  const base=vida*1.15, teto=Math.round(c.fat*c.margemOp*.6), sug=Math.max(0,Math.min(base,teto));
+  document.getElementById('pcSug').textContent = money(Math.round(sug));
+  document.getElementById('pcSugTxt').textContent = c.fat===0
+    ? 'Lance as vendas do mês pra eu calcular o valor saudável pro seu bolso.'
+    : (teto<base
+      ? `Sua casa custa ${money(vida)}, mas pelo que a empresa fatura no mês o máximo saudável é ${money(Math.max(0,teto))}. Faltam ${money(Math.max(0,base-teto))} — dá pra fechar isso subindo preço ou vendendo mais.`
+      : `Custo de vida ${money(vida)} + 15% de colchão. A empresa aguenta esse valor com folga.`);
+}
+async function salvarPerfil(){
+  perfil.custoVida     = centavos(document.getElementById('pcVida').value);
+  perfil.proLabore     = centavos(document.getElementById('pcPro').value)||1;
+  perfil.despesasFixas = centavos(document.getElementById('pcFixas').value);
+  await DB.put('perfil',perfil);
+  await carregar(); render(); toast('Perfil salvo no banco');
+}
+
+/* --------------------------------- 12. exportação e backup */
+function dadosDoMes(){
+  return doMes().slice().reverse().map(l=>({
+    Data: l.ts, Descrição: l.desc, Classificação: KIND[l.kind].rot,
+    Origem: l.via==='wpp'?'WhatsApp':'App',
+    Entrada: l.kind==='revenue' ? (l.valor/100).toFixed(2).replace('.',',') : '',
+    Saída:   l.kind!=='revenue' ? (l.valor/100).toFixed(2).replace('.',',') : '',
+    'Acima do pró-labore': l.over ? 'SIM' : '',
+  }));
+}
+function baixar(conteudo, nome, tipo){
+  const url=URL.createObjectURL(new Blob([conteudo],{type:tipo}));
+  const a=document.createElement('a'); a.href=url; a.download=nome; a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),4000);
+}
+function exportCSV(){
+  const rows=dadosDoMes();
+  if(!rows.length) return toast('Nada pra exportar neste mês');
+  const head=Object.keys(rows[0]);
+  const csv='﻿'+[head.join(';'), ...rows.map(r=>head.map(h=>`"${String(r[h]).replace(/"/g,'""')}"`).join(';'))].join('\r\n');
+  baixar(csv, `caixacerto-${periodo}.csv`, 'text/csv;charset=utf-8');
+  toast('CSV baixado — dá pra importar no Google Sheets');
+}
+function exportExcel(){
+  const rows=dadosDoMes();
+  if(!rows.length) return toast('Nada pra exportar neste mês');
+  const m=doMes();
+  const fat=somaK(m,'revenue'), pj=somaK(m,'cogs','opex'), pf=somaK(m,'personal');
+  const head=Object.keys(rows[0]);
+  const html=`<html xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="utf-8">
+    <style>td,th{border:1px solid #ccc;padding:5px;font-family:Calibri}th{background:#0E7A47;color:#fff}</style></head><body>
+    <h2>CaixaCerto — ${labelMes(periodo)}</h2>
+    <p>${perfil.nome} · gerado em ${new Date().toLocaleString('pt-BR')}</p>
+    <table><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr>
+    ${rows.map(r=>`<tr>${head.map(h=>`<td>${r[h]}</td>`).join('')}</tr>`).join('')}</table>
+    <br><table>
+      <tr><th>Faturamento</th><td>${fmt(fat)}</td></tr>
+      <tr><th>Custos e despesas</th><td>${fmt(pj)}</td></tr>
+      <tr><th>Pró-labore</th><td>${fmt(perfil.proLabore)}</td></tr>
+      <tr><th>Lucro real</th><td>${fmt(fat-pj-perfil.proLabore)}</td></tr>
+      <tr><th>Retiradas pessoais</th><td>${fmt(pf)}</td></tr>
+      <tr><th>Saldo pessoal</th><td>${fmt(perfil.proLabore-pf)}</td></tr>
+    </table></body></html>`;
+  baixar(html, `caixacerto-${periodo}.xls`, 'application/vnd.ms-excel');
+  toast('Planilha gerada');
+}
+async function backup(){
+  const dump={ app:'CaixaCerto', versao:1, exportadoEm:new Date().toISOString(), dados:{} };
+  for(const s of DB.stores) dump.dados[s]=await DB.all(s);
+  baixar(JSON.stringify(dump,null,2), `caixacerto-backup-${hojeISO()}.json`, 'application/json');
+  toast('Backup baixado');
+}
+function restaurar(input){
+  const f=input.files[0]; if(!f) return;
+  const fr=new FileReader();
+  fr.onload=async()=>{
+    try{
+      const d=JSON.parse(fr.result);
+      if(!d.dados) throw new Error('formato');
+      await DB.clearAll();
+      for(const s of DB.stores) for(const o of (d.dados[s]||[])) await DB.put(s,o);
+      await seedAdmin();                   // backup antigo sem usuários não trava o acesso
+      await carregar(); render(); toast('Backup restaurado');
+    }catch(e){ toast('Arquivo inválido'); }
+    input.value='';
+  };
+  fr.readAsText(f);
+}
+async function zerar(){
+  if(!confirm('Isso apaga TODOS os dados salvos no navegador, inclusive usuários. Continuar?')) return;
+  await DB.clearAll();
+  perfil=null; lancamentos=[]; dividas=[]; simulacoes=[]; usuarios=[];
+  await seedAdmin();                       // o admin volta com a senha provisória
+  document.getElementById('onb').classList.add('hide');
+  sair();
+}
+async function semear(silencioso){
+  const base=new Date(), mk=(dias,desc,kind,reais,via)=>{
+    const d=new Date(base); d.setDate(d.getDate()-dias);
+    return { ts:d.toISOString().slice(0,10), criadoEm:d.toISOString(), desc, kind, valor:Math.round(reais*100), via, over:false };
+  };
+  const exemplos=[
+    mk(0,'Recebi 150 no PIX','revenue',150,'wpp'),
+    mk(0,'Almoço no shopping','personal',40,'wpp'),
+    mk(1,'Compra de tecido (matéria-prima)','cogs',320,'wpp'),
+    mk(1,'Venda 3 peças – cartão','revenue',780,'app'),
+    mk(2,'Internet da loja','opex',129.9,'app'),
+    mk(3,'Encomendas da semana','revenue',11550,'app'),
+    mk(4,'Aluguel do ateliê','opex',1900,'app'),
+    mk(5,'Linhas, zíperes e aviamentos','cogs',1720,'app'),
+    mk(6,'Mercado de casa','personal',720,'wpp'),
+    mk(12,'Conserto da máquina','opex',260,'app'),
+    mk(15,'Vendas da feira','revenue',2100,'app'),
+  ];
+  for(const e of exemplos) await DB.put('lancamentos',e);
+  if(!dividas.length){
+    await DB.put('dividas',{nome:'Cartão da maquininha',saldo:210000,taxa:14.9});
+    await DB.put('dividas',{nome:'Boleto do fornecedor',saldo:148000,taxa:1});
+  }
+  if(!silencioso){ await carregar(); render(); toast('Dados de exemplo criados'); }
+}
+async function statsDados(){
+  document.getElementById('dbMotor').textContent = DB.modo;
+  document.getElementById('dbL').textContent = lancamentos.length;
+  document.getElementById('dbD').textContent = dividas.length;
+  document.getElementById('dbS').textContent = simulacoes.length;
+  let tam='—';
+  try{
+    if(navigator.storage?.estimate){ const e=await navigator.storage.estimate(); tam=(e.usage/1024).toFixed(1)+' KB'; }
+    else tam=(JSON.stringify(lancamentos).length/1024).toFixed(1)+' KB';
+  }catch(e){}
+  document.getElementById('dbTam').textContent=tam;
+}
+
+/* ------------------------------------------------- 13. boot */
+async function iniciarApp(){
+  await carregar();
+  renderUsuarios();
+  if(!perfil) abreOnboarding();
+  else render();
+}
+
+(async function(){
+  montaTabs(); aplicaMascaras();
+  await DB.init();
+  await seedAdmin();
+  await carregar();
+
+  // sessão viva? entra direto. senão, tela de login.
+  try{ sessao = JSON.parse(sessionStorage.getItem('cc:sessao')||'null'); }catch(e){ sessao=null; }
+  const u = sessao && usuarios.find(x=>x.email===sessao.email);
+  if(u && !u.trocarSenha){ usuarioAtual=u; await iniciarApp(); }
+  else { sessao=null; sessionStorage.removeItem('cc:sessao'); telaLogin(); }
+
+  document.getElementById('dbInfo').textContent = DB.modo;
+})();
+</script>
+</body>
+</html>
